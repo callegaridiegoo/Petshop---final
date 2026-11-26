@@ -1,0 +1,45 @@
+{% extends "base_menu.html" %}
+{% block title %}{{ "Editar" if editando else "Cadastro de" }} Usuários{% endblock %}
+{% block content %}
+<div class="form-card">
+    <div class="page-header compact"><div><h1>{{ "Editar" if editando else "Cadastro de" }} Usuários</h1><p>Preencha os mesmos dados solicitados no modelo da atividade.</p></div></div>
+    <form method="POST">
+        <div class="grid-2">
+            <label>Nome:<input name="nome" value="{{ item.nome if item else '' }}" required></label>
+            <label>Email:<input type="email" name="email" value="{{ item.email if item else '' }}" required></label>
+        </div>
+        <div class="grid-3">
+            <label>Celular:<input name="celular" value="{{ item.celular if item else '' }}"></label>
+            <label>Data de Nascimento:<input type="text" name="data_nascimento" value="{{ item.data_nascimento if item else '' }}" placeholder="dd/mm/aaaa"></label>
+            <label>CPF:<input name="cpf" value="{{ item.cpf if item else '' }}"></label>
+        </div>
+        <div class="grid-1">
+            <label>Nível de Acesso:
+                <select name="nivel_acesso" value="{{ item.nivel_acesso if item else '' }}" required>
+                    <option value="">-- ESCOLHA --</option><option {% if item and item.nivel_acesso == 'Administrador' %}selected{% endif %}>Administrador</option><option {% if item and item.nivel_acesso == 'Funcionário' %}selected{% endif %}>Funcionário</option><option {% if item and item.nivel_acesso == 'Cliente' %}selected{% endif %}>Cliente</option>
+                </select>
+            </label>
+        </div>
+        <div class="grid-3 address">
+            <label>CEP:<input name="cep" value="{{ item.cep if item else '' }}"></label>
+            <label>Endereço:<input name="endereco" value="{{ item.endereco if item else '' }}"></label>
+            <label>Número:<input name="numero" value="{{ item.numero if item else '' }}"></label>
+        </div>
+        <div class="grid-3">
+            <label>Complemento:<input name="complemento" value="{{ item.complemento if item else '' }}"></label>
+            <label>Cidade:<input name="cidade" value="{{ item.cidade if item else '' }}"></label>
+            <label>Estado:
+                <select name="estado" value="{{ item.estado if item else '' }}">
+                    <option value="">-- ESCOLHA --</option>
+                    <option>SP</option><option>RJ</option><option>MG</option><option>PR</option><option>SC</option><option>RS</option>
+                </select>
+            </label>
+        </div>
+        <div class="form-actions">
+            <a href="{{ url_for('listar_usuarios') }}">Voltar</a>
+            <button type="reset" class="btn secondary">Limpar</button>
+            <button type="submit" class="btn success">Salvar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
